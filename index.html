@@ -332,6 +332,8 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sh"><span class="sh-en">AREA</span><span class="sh-line"></span><h2>施術地域と施術日</h2></div>
     <p class="lead c">施術は各地域の医療機関で行います。施術日はInstagramとLINEでもお知らせします。</p>
+    <p style="text-align:center;margin-top:20px"><a class="btn" href="https://salona.jp/book/natsumi-ono-artmake" target="_blank" rel="noopener">空き日時を見てWeb予約する</a></p>
+    <p style="text-align:center;font-size:13px;margin:0">南青山・新潟・金沢のご予約はWebで受け付けます。大船は施術先の医療機関で承ります。</p>
     <div class="areas">
       <div class="area"><h3>大船</h3><div class="when">2027年1月の施術日</div><div class="dates"><span>1/6（水）</span><span>1/16（土）</span><span>1/30（土）</span></div><p>ご予約は施術先の医療機関で承ります。ご案内はLINEでお送りします。</p></div>
       <div class="area"><h3>新潟</h3><div class="when">2027年2月の施術日</div><div class="dates"><span>2/5（金）</span><span>2/6（土）</span></div><p>2か月に1度の施術です。ご予約・時間のご相談はLINEで承ります。</p></div>
@@ -497,7 +499,7 @@ footer p{margin:0}
         <button class="btn ghost" type="button" id="copy">文章をコピーする</button>
         <div id="copied" aria-live="polite"></div>
         <a class="btn ghost" href="https://line.me/R/ti/p/%40880srnlu" target="_blank" rel="noopener">友だち追加だけする</a>
-        <a class="btn ghost" id="book" href="#line" target="_blank" rel="noopener" hidden>空き日時を見て予約する</a>
+        <a class="btn ghost" id="book" href="#line" target="_blank" rel="noopener" hidden>空き日時を見てWeb予約する（大船以外）</a>
         <small>LINE公式アカウント「大野夏実｜アートメイク看護師」（ID：@880srnlu）。選んだ内容はこのページには保存されません。</small>
       </div>
     </div>
@@ -636,7 +638,7 @@ const upd=()=>{
 form.addEventListener('change',upd);
 form.addEventListener('submit',e=>e.preventDefault());
 upd();
-const BOOK_URL='';
+const BOOK_URL='https://salona.jp/book/natsumi-ono-artmake';
 if(BOOK_URL){const b=document.getElementById('book');b.href=BOOK_URL;b.hidden=false}
 const mb=document.getElementById('mbtn'),mn=document.getElementById('mnav');
 const setM=o=>{mb.setAttribute('aria-expanded',o);mn.hidden=!o};
