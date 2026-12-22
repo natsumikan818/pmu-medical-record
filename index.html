@@ -254,7 +254,7 @@ footer p{margin:0}
 .fab .btn{width:100%}
 @media(max-width:1000px){.fab{display:block}}
 .rel{max-width:760px;margin:28px auto 0;padding:18px 22px;background:#f3f6f7;border-radius:12px}.rel-h{margin:0 0 6px;font-weight:700;color:#2a4651}.rel ul{margin:0;padding-left:1.2em;line-height:2}
-.parea{text-align:center;margin:56px auto 0;font-size:19px;letter-spacing:.15em;color:var(--deep);padding:10px 0;border-top:1px solid var(--leaf);border-bottom:1px solid var(--leaf);max-width:420px}.sub.c{text-align:center;font-size:13px;margin:12px 0 0}
+[hidden]{display:none!important}.atabs{display:flex;justify-content:center;gap:6px;margin:28px auto 0;max-width:560px}.atabs-l{text-align:center;font-size:14px;font-weight:700;color:var(--deep);letter-spacing:.1em;margin:32px 0 0}.atabs button{flex:1 1 0;min-width:0;font:inherit;font-size:15px;font-weight:700;letter-spacing:.05em;padding:12px 4px;border:1px solid var(--g);background:#fff;color:var(--g);cursor:pointer;border-radius:999px}.atabs button[aria-selected="true"]{background:var(--g);color:#fff}.anote{text-align:center;font-size:14px;margin:14px 0 0;color:var(--deep)}.parea{text-align:center;margin:56px auto 0;font-size:19px;letter-spacing:.15em;color:var(--deep);padding:10px 0;border-top:1px solid var(--leaf);border-bottom:1px solid var(--leaf);max-width:420px}.sub.c{text-align:center;font-size:13px;margin:12px 0 0}
 .hcta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:18px 16px;background:#fff;border-bottom:1px solid var(--line)}.hcta .btn{width:250px;justify-content:center}.minicta{margin:36px auto 0;max-width:620px;text-align:center;padding:22px 20px;border-radius:14px;background:var(--p3)}.minicta p{margin:0 0 12px;font-size:14px}.apl{list-style:none;padding:0;margin:28px auto 0;max-width:820px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.apl a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--txt);height:100%}.apl b{display:block;color:var(--deep);font-size:17px;letter-spacing:.15em;border-left:3px solid var(--leaf);padding-left:10px;margin-bottom:6px}.apl span{font-size:13px;line-height:1.8}.mic{width:44px;height:44px;flex:none;background:#fbf6f5;border-radius:50%;padding:4px;margin-right:10px;vertical-align:middle}.apl .ill{width:56px;height:56px;float:right;margin:0 0 4px 8px;background:#fbf6f5;border-radius:50%;padding:6px}.apbox{max-width:820px;margin:20px auto 0;padding:16px 20px;background:var(--warm);border-radius:12px;font-size:14px}.apbox p{margin:0}.logowrap{display:flex;align-items:center;gap:6px;flex:none}.mzrun{position:relative;display:block;width:62px;height:48px}.mzdog{position:absolute;left:0;bottom:0;width:60px;height:46px;animation:mzy .5s ease-in-out infinite alternate}.mzdog img{position:absolute;inset:0;width:100%;height:auto}.mzdog .lf{transform-origin:35% 75%;animation:mzf .5s ease-in-out infinite alternate}.mzdog .lb{transform-origin:71% 76%;animation:mzf .5s ease-in-out infinite alternate-reverse}@keyframes mzf{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}@keyframes mzy{from{bottom:0}to{bottom:2px}}@media(prefers-reduced-motion:reduce){.mzdog,.mzdog img{animation:none!important}}.mz{display:block;margin:0 auto -14px;height:auto;position:relative;z-index:1}.mz-peek{width:120px;margin-top:30px;margin-bottom:-10px}.minicta.dog{margin-top:56px}.mzrow{display:flex;align-items:center;gap:14px;max-width:620px;margin:22px auto 0}.mzrow img{width:120px;height:auto;flex:none}.mzb{position:relative;color:var(--txt);text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.7}.mzb:before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}.mzprof{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;background:var(--warm);border-radius:12px;font-size:13px}.mzprof img{width:110px;height:auto;flex:none}.assoc{font-size:11px;opacity:.8}
 </style>
 </head>
@@ -378,23 +378,31 @@ footer p{margin:0}
   <div class="wrap">
     <div class="sh"><span class="sh-en">PRICE</span><span class="sh-line"></span><h2>料金</h2></div>
     <p class="lead c">表示はすべて税込です。アートメイクは自由診療（保険適用外）です。色の定着のため、基本的には2〜3回の施術で仕上げます。</p>
+    <p class="atabs-l" id="atabs-l">施術を受ける地域を選んでください</p>
+    <div class="atabs" role="tablist" aria-labelledby="atabs-l" hidden>
+      <button type="button" role="tab" data-area="aoyama" aria-selected="true">南青山</button>
+      <button type="button" role="tab" data-area="ofuna" aria-selected="false">大船</button>
+      <button type="button" role="tab" data-area="niigata" aria-selected="false">新潟</button>
+      <button type="button" role="tab" data-area="kanazawa" aria-selected="false">金沢</button>
+    </div>
+    <p class="anote" id="anote" aria-live="polite"></p>
 
     <div class="pbox">
       <h3>カウンセリング料・診察料・指名料</h3>
       <div class="scroll"><table class="pt2">
         <thead><tr><th>地域</th><th>カウンセリング</th><th>診察料</th><th>指名料</th></tr></thead>
         <tbody>
-          <tr><th>南青山</th><td>3,300円</td><td>3,300円</td><td>3,300円</td></tr>
-          <tr><th>大船</th><td>3,300円<small>20分</small></td><td>2,200円<small>初診</small></td><td>なし</td></tr>
-          <tr><th>新潟・金沢</th><td>3,300円</td><td>0円</td><td>3,300円</td></tr>
+          <tr data-a="aoyama"><th>南青山</th><td>3,300円</td><td>3,300円</td><td>3,300円</td></tr>
+          <tr data-a="ofuna"><th>大船</th><td>3,300円<small>20分</small></td><td>2,200円<small>初診</small></td><td>なし</td></tr>
+          <tr data-a="niigata kanazawa"><th>新潟・金沢</th><td>3,300円</td><td>0円</td><td>3,300円</td></tr>
         </tbody>
       </table></div>
       <ul class="pnote"><li><b>オンラインカウンセリングは、どの地域でご予約の方も無料です。</b></li><li>施術料金は、南青山・新潟・金沢は共通です。大船は、施術先の鎌倉大船 こばこ乳腺クリニックの料金になります（<a href="#price-ofuna">大船の料金</a>）。</li></ul>
     </div>
 
-    <h3 class="parea">南青山・新潟・金沢の料金</h3>
+    <h3 class="parea" data-a="aoyama niigata kanazawa">南青山・新潟・金沢の料金</h3>
 
-    <div class="pbox">
+    <div class="pbox" data-a="aoyama niigata kanazawa">
       <h3>白斑・傷跡・口唇裂・乳輪乳頭・妊娠線</h3>
       <div class="scroll"><table class="pt2">
         <thead><tr><th>メニュー</th><th>1回の料金</th></tr></thead>
@@ -411,7 +419,7 @@ footer p{margin:0}
       </table></div>
     </div>
 
-    <div class="pbox">
+    <div class="pbox" data-a="aoyama niigata kanazawa">
       <h3>眉・アイライン・リップ</h3>
       <div class="scroll"><table class="pt2">
         <thead><tr><th>部位</th><th>1回目</th><th>2回目</th><th>3回目以降</th></tr></thead>
@@ -427,7 +435,7 @@ footer p{margin:0}
       </ul>
     </div>
 
-    <div class="pbox">
+    <div class="pbox" data-a="aoyama niigata kanazawa">
       <h3>唇のシミ・くすみ取り（リップピーリング）</h3>
       <div class="scroll"><table class="pt2">
         <thead><tr><th>メニュー</th><th>1回の料金</th></tr></thead>
@@ -436,7 +444,7 @@ footer p{margin:0}
       <ul class="pnote"><li>シミのような小さな部分なら、アートメイクと同じ日に行えます。唇全体のくすみを取る場合は、アートメイクと別の日に、6〜8週間あけて行います。</li></ul>
     </div>
 
-    <div class="pbox">
+    <div class="pbox" data-a="aoyama niigata kanazawa">
       <h3>アピアランスケア価格</h3>
       <p class="sub">脱毛症や抗がん剤治療に伴う脱毛、口唇口蓋裂でお悩みの方の価格です。</p>
       <div class="scroll"><table class="pt2">
@@ -449,10 +457,10 @@ footer p{margin:0}
       </ul>
     </div>
 
-    <h3 class="parea" id="price-ofuna">大船の料金</h3>
-    <p class="sub c">鎌倉大船 こばこ乳腺クリニックの料金表にもとづきます。最新の料金・ご予約は、<a href="https://www.kobako-breast-cl.jp/artmake/" target="_blank" rel="noopener">クリニックのページ</a>でご確認ください。</p>
+    <h3 class="parea" id="price-ofuna" data-a="ofuna">大船の料金</h3>
+    <p class="sub c" data-a="ofuna">鎌倉大船 こばこ乳腺クリニックの料金表にもとづきます。最新の料金・ご予約は、<a href="https://www.kobako-breast-cl.jp/artmake/" target="_blank" rel="noopener">クリニックのページ</a>でご確認ください。</p>
 
-    <div class="pbox">
+    <div class="pbox" data-a="ofuna">
       <h3>大船：パラメディカルピグメンテーション・妊娠線</h3>
       <div class="scroll"><table class="pt2">
         <thead><tr><th>メニュー</th><th>料金</th></tr></thead>
@@ -469,7 +477,7 @@ footer p{margin:0}
       <ul class="pnote"><li>両側同時の施術、3cm×3cmより広い範囲はご相談ください。</li></ul>
     </div>
 
-    <div class="pbox">
+    <div class="pbox" data-a="ofuna">
       <h3>大船：眉・アイライン・リップ</h3>
       <div class="scroll"><table class="pt2">
         <thead><tr><th>部位</th><th>1回</th><th>2回セット</th><th>リタッチ</th></tr></thead>
@@ -483,7 +491,7 @@ footer p{margin:0}
       <ul class="pnote"><li>2回セットの2回目は、3か月以内に受けていただきます。</li><li>治療中の方向けの「治療応援価格」もあります（眉 1回49,500円・2回セット83,600円、アイライン 1回35,200円・2回セット52,800円）。くわしくはクリニックへお問い合わせください。</li></ul>
     </div>
 
-    <div class="pbox">
+    <div class="pbox" data-a="ofuna kanazawa">
       <h3>アマラピンク（メラニンケア）</h3>
       <p class="sub">金沢・大船でのみ受けられるメニューです。</p>
       <div class="scroll"><table class="pt2">
@@ -726,6 +734,22 @@ document.getElementById('copy').addEventListener('click',async()=>{
  catch(e){out.textContent='コピーできませんでした。上の文章を長押しして選択してください。'}
 });
 }
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('price'); if(!sec) return;
+  var tabs=sec.querySelector('.atabs'), note=document.getElementById('anote');
+  var NOTE={aoyama:'南青山（BMC CLINIC南青山）での料金です。',ofuna:'大船（鎌倉大船 こばこ乳腺クリニック）での料金です。アマラピンクも受けられます。',niigata:'新潟（しむら皮膚科クリニック）での料金です。',kanazawa:'金沢（あきば皮膚科クリニック）での料金です。アマラピンクも受けられます。'};
+  function show(a){
+    tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.area===a?'true':'false');});
+    sec.querySelectorAll('[data-a]').forEach(function(el){el.hidden=el.dataset.a.split(' ').indexOf(a)<0;});
+    note.textContent=NOTE[a]||'';
+  }
+  tabs.hidden=false;
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button[data-area]'); if(b) show(b.dataset.area);});
+  sec.querySelectorAll('a[href="#price-ofuna"]').forEach(function(l){l.addEventListener('click',function(){show('ofuna');});});
+  show('aoyama');
+})();
 </script>
 </body>
 </html>
